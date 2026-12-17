@@ -419,7 +419,7 @@
   }
 
   function endPractice() {
-    if (state !== "pitch" && state !== "between" && state !== "hit" && state !== "result") return;
+    if (state !== "paused" && state !== "pitch" && state !== "between" && state !== "hit" && state !== "result") return;
     state = "gameover";
     ui.swing.disabled = true;
     ui.pause.disabled = true;
