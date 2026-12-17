@@ -35,9 +35,9 @@
   const formatScore = (value) => String(Math.max(0, Math.floor(value))).padStart(6, "0");
 
   const difficultySettings = {
-    rookie: { label: "ROOKIE", speed: 1.16, tolerance: 1.42 },
+    rookie: { label: "ROOKIE", speed: 0.86, tolerance: 1.42 },
     pro: { label: "PRO", speed: 1, tolerance: 1 },
-    legend: { label: "LEGEND", speed: 0.89, tolerance: 0.76 }
+    legend: { label: "LEGEND", speed: 1.18, tolerance: 0.76 }
   };
 
   const pitchTypes = [
@@ -57,6 +57,7 @@
   let pitchNumber = 0;
   let combo = 0;
   let bestCombo = 0;
+  let bestAtStart = 0;
   let longestThisRun = 0;
   let perfectThisRun = 0;
   let hitsThisRun = 0;
@@ -174,13 +175,13 @@
       '<p class="overlay-description">Your round is saved right where you left it.</p>' +
       '<div class="mode-buttons">' +
         '<button class="primary-button" data-action="resume" type="button">BACK TO GAME <span>→</span></button>' +
-        '<button class="secondary-button" data-action="menu" type="button">QUIT TO MENU</button>' +
+        '<button class="secondary-button" data-action="' + (mode === "practice" ? "finish" : "menu") + '" type="button">' + (mode === "practice" ? "END PRACTICE" : "QUIT TO MENU") + '</button>' +
       '</div>'
     );
   }
 
   function resultOverlay() {
-    const newRecord = score >= records.best && score > 0;
+    const newRecord = score > bestAtStart;
     const title = newRecord ? "NEW PERSONAL BEST" : "DERBY COMPLETE";
     setOverlay(
       '<div class="overlay-ball" aria-hidden="true">🏆</div>' +
@@ -217,6 +218,7 @@
     pitchNumber = 0;
     combo = 0;
     bestCombo = 0;
+    bestAtStart = records.best;
     longestThisRun = 0;
     perfectThisRun = 0;
     hitsThisRun = 0;
@@ -248,6 +250,8 @@
     particles = [];
     ui.swing.disabled = true;
     ui.pause.disabled = true;
+    ui.pause.textContent = "Ⅱ";
+    ui.pause.setAttribute("aria-label", "Pause game");
     ui.aimLeft.disabled = true;
     ui.aimRight.disabled = true;
     setGameStatus("STADIUM LIVE");
@@ -295,6 +299,7 @@
     const duration = base.duration / config.speed;
     currentPitch = {
       ...base,
+      speed: Math.round(base.speed * config.speed),
       startX,
       startY: 175,
       targetX,
@@ -1015,6 +1020,7 @@
       const action = actionButton.dataset.action;
       if (action === "resume") resumeGame();
       else if (action === "menu") returnToMenu();
+      else if (action === "finish") endPractice();
     }
   });
 
