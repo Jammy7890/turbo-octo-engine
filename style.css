@@ -75,6 +75,9 @@ canvas { display: block; width: 100%; height: auto; aspect-ratio: 1100 / 620; to
 .overlay-card h2 { margin: 12px 0 13px; font: 900 clamp(37px, 5vw, 56px)/.86 var(--display); letter-spacing: -.02em; }
 .overlay-card h2 em { color: var(--lime); font-style: normal; }
 .overlay-description { color: #c0cbbd; font-size: 12px; line-height: 1.7; }
+.difficulty-picker { display: flex; justify-content: center; gap: 6px; margin: 14px auto 0; }
+.difficulty-choice { min-width: 68px; min-height: 27px; padding: 0 10px; border: 1px solid rgba(227,244,221,.2); border-radius: 4px; background: rgba(7,18,12,.28); color: #9baa98; cursor: pointer; font: 8px var(--mono); letter-spacing: .1em; }
+.difficulty-choice.selected, .difficulty-choice[aria-pressed="true"] { border-color: rgba(215,243,106,.58); background: rgba(215,243,106,.11); color: var(--lime); }
 .mode-buttons { display: flex; justify-content: center; gap: 9px; margin-top: 17px; }
 .primary-button, .secondary-button { min-height: 43px; padding: 0 18px; border-radius: 5px; cursor: pointer; font-size: 10px; font-weight: 900; letter-spacing: .1em; transition: transform .14s, filter .14s, background .14s; }
 .primary-button { border: 0; background: var(--lime); color: #15200f; }
