@@ -29,11 +29,19 @@ test("a swing outside the contact zone is a miss", () => {
   assert.equal(result.quality, "miss");
 });
 
-test("pitch break curves through the middle of its flight", () => {
+test("pitch break bends laterally and sinks vertically", () => {
   const pitch = { startX: 500, startY: 170, targetX: 500, targetY: 470, breakX: 30, drop: 20 };
   const middle = Engine.getPitchPosition(pitch, 0.5);
   assert.ok(middle.x > 529 && middle.x < 531);
-  assert.ok(middle.y > 480 && middle.y < 481);
+  assert.ok(middle.y > 334 && middle.y < 335);
+});
+
+test("rookie timing is more forgiving than legend timing", () => {
+  const swing = { elapsed: 0.92, duration: 1, x: 500, sweetSpotX: 500 };
+  const rookie = Engine.evaluateSwing({ ...swing, tolerance: 1.42 });
+  const legend = Engine.evaluateSwing({ ...swing, tolerance: 0.76 });
+  assert.notEqual(rookie.quality, "miss");
+  assert.equal(legend.quality, "miss");
 });
 
 test("distance and points remain bounded and deterministic", () => {
