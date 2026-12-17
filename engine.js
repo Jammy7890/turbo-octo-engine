@@ -23,16 +23,18 @@
     const elapsed = Math.max(0, Number(options.elapsed) || 0);
     const x = Number(options.x) || 0;
     const sweetSpotX = Number(options.sweetSpotX) || 500;
+    const tolerance = clamp(Number(options.tolerance) || 1, 0.6, 1.5);
     const timingError = Math.abs(elapsed - duration * 0.985);
     const horizontalError = Math.abs(x - sweetSpotX);
+    const timingWindow = duration * tolerance;
 
     let quality = "miss";
-    if (timingError <= duration * 0.035 && horizontalError <= 28) quality = "perfect";
-    else if (timingError <= duration * 0.075 && horizontalError <= 52) quality = "great";
-    else if (timingError <= duration * 0.14 && horizontalError <= 78) quality = "good";
-    else if (timingError <= duration * 0.22 && horizontalError <= 105) quality = "weak";
+    if (timingError <= timingWindow * 0.035 && horizontalError <= 28) quality = "perfect";
+    else if (timingError <= timingWindow * 0.075 && horizontalError <= 52) quality = "great";
+    else if (timingError <= timingWindow * 0.14 && horizontalError <= 78) quality = "good";
+    else if (timingError <= timingWindow * 0.22 && horizontalError <= 105) quality = "weak";
 
-    const timingAccuracy = clamp(1 - timingError / (duration * 0.28), 0, 1);
+    const timingAccuracy = clamp(1 - timingError / (timingWindow * 0.28), 0, 1);
     const centerAccuracy = clamp(1 - horizontalError / 125, 0, 1);
     const qualityBonus = { perfect: 1, great: 0.91, good: 0.77, weak: 0.56, miss: 0 }[quality];
 
