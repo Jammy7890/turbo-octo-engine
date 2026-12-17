@@ -1,95 +1,149 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#07131f" />
-  <meta name="description" content="Moonshot Derby — a free, open-source baseball home-run challenge. Time your swing, launch the ball, and chase your best score." />
-  <title>Moonshot Derby</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07120f">
+  <meta name="description" content="Moonshot Derby is a free, open-source baseball batting challenge. Read the pitch, time your swing, and launch a moonshot.">
+  <meta name="color-scheme" content="dark">
+  <title>Moonshot Derby — Own the plate.</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="app-shell">
+  <div class="site-shell">
     <header class="topbar">
-      <a class="brand" href="#top" aria-label="Moonshot Derby home">
-        <span class="brand-mark" aria-hidden="true">✦</span>
-        <span>MOONSHOT<span class="brand-light"> DERBY</span></span>
+      <a class="brand" href="./" aria-label="Moonshot Derby home">
+        <span class="brand-symbol" aria-hidden="true">✳</span>
+        <span class="brand-word">MOONSHOT <span>DERBY</span></span>
       </a>
-      <div class="topbar-right">
-        <span class="open-source"><span class="status-dot"></span> OPEN SOURCE</span>
-        <a class="source-link" href="README.md" target="_blank" rel="noreferrer">SOURCE ↗</a>
+      <div class="header-actions">
+        <span class="open-source"><i></i> OPEN SOURCE</span>
+        <button class="icon-button" id="sound-toggle" type="button" aria-label="Turn sound on" aria-pressed="false" title="Toggle sound">♫</button>
+        <a class="source-link" href="https://github.com/Jammy7890/turbo-octo-engine" target="_blank" rel="noopener noreferrer">SOURCE <span aria-hidden="true">↗</span></a>
       </div>
     </header>
 
-    <section class="hero" id="top">
-      <div class="hero-copy">
-        <p class="eyebrow">THE BIG LEAGUE STARTS HERE</p>
-        <h1>MAKE IT<br /><span>DISAPPEAR.</span></h1>
-        <p class="hero-subtitle">Ten pitches. One bat. How far can you send it?</p>
-      </div>
-      <div class="game-card">
-        <div class="scorebar">
-          <div class="score-cell">
-            <span class="score-label">TOTAL SCORE</span>
-            <strong id="score">000000</strong>
-          </div>
-          <div class="score-cell centered">
-            <span class="score-label">PITCH</span>
-            <strong><span id="pitch-number">0</span><small> / 10</small></strong>
-          </div>
-          <div class="score-cell righted">
-            <span class="score-label">BEST</span>
-            <strong id="best-score">000000</strong>
+    <main>
+      <section class="intro">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> STEP UP TO THE PLATE</p>
+          <h1>MAKE IT<br><em>DISAPPEAR.</em></h1>
+          <p class="intro-text">Read the pitch. Own the moment.<br>Send one into the stratosphere.</p>
+          <div class="intro-meta">
+            <span><b>01</b> TIMING</span>
+            <span><b>02</b> CONTACT</span>
+            <span><b>03</b> DISTANCE</span>
           </div>
         </div>
 
-        <div class="canvas-wrap">
-          <canvas id="game" width="1000" height="590" aria-label="Baseball batting game. Time your swing as the pitch reaches home plate."></canvas>
-          <div class="game-overlay" id="overlay">
-            <div class="overlay-content" id="overlay-content">
-              <div class="overlay-icon">⚾</div>
-              <p class="eyebrow">WELCOME TO THE SHOW</p>
-              <h2>READY TO<br /><em>GO YARD?</em></h2>
-              <p>Watch the ball. Swing at the perfect moment.<br />A perfect hit sends it into orbit.</p>
-              <button class="primary-button" id="start-button">START DERBY <span>→</span></button>
-              <span class="microcopy">10 PITCHES · YOUR BEST SCORE SAVES ON THIS DEVICE</span>
+        <section class="game-panel" aria-label="Moonshot Derby game">
+          <div class="game-topline">
+            <div class="live-indicator"><i></i><span id="game-status">STADIUM LIVE</span></div>
+            <div class="weather"><span aria-hidden="true">↗</span> <span id="wind-readout">WIND +4 MPH</span></div>
+            <button class="pause-button" id="pause-button" type="button" disabled aria-label="Pause game">Ⅱ</button>
+          </div>
+
+          <div class="scoreboard">
+            <div class="score-main">
+              <span class="stat-label">YOUR SCORE</span>
+              <strong id="score">000000</strong>
+            </div>
+            <div class="score-side">
+              <span class="stat-label" id="round-label">DERBY</span>
+              <strong><span id="pitch-number">0</span><small id="pitch-total">/ 10</small></strong>
+            </div>
+            <div class="score-side align-right">
+              <span class="stat-label">BEST</span>
+              <strong id="best-score">000000</strong>
             </div>
           </div>
-          <div class="callout" id="callout" aria-live="polite"></div>
+
+          <div class="canvas-frame">
+            <canvas id="game" width="1100" height="620" role="img" aria-label="Illustrated baseball field. Swing as the ball reaches the plate."></canvas>
+            <div class="game-overlay" id="overlay">
+              <div class="overlay-card" id="overlay-content">
+                <div class="overlay-ball" aria-hidden="true">⚾</div>
+                <p class="eyebrow">WELCOME TO MOONSHOT PARK</p>
+                <h2>READY TO<br><em>GO YARD?</em></h2>
+                <p class="overlay-description">Pick your game. Find your timing.<br>Make the crowd remember you.</p>
+                <div class="mode-buttons">
+                  <button class="primary-button" data-mode="derby" type="button">HOME RUN DERBY <span>→</span></button>
+                  <button class="secondary-button" data-mode="practice" type="button">PRACTICE MODE</button>
+                </div>
+                <div class="overlay-footnote">NO SIGN-UP · NO ADS · JUST BASEBALL</div>
+              </div>
+            </div>
+            <div class="callout" id="callout" aria-live="polite" aria-atomic="true"></div>
+            <div class="pitch-readout" id="pitch-readout" aria-hidden="true"></div>
+          </div>
+
+          <div class="game-controls">
+            <div class="aim-controls" aria-label="Aim adjustment">
+              <span class="control-caption">AIM</span>
+              <button class="aim-button" id="aim-left" type="button" aria-label="Aim left" disabled>←</button>
+              <span class="aim-value" id="aim-value">CENTER</span>
+              <button class="aim-button" id="aim-right" type="button" aria-label="Aim right" disabled>→</button>
+            </div>
+            <button class="swing-button" id="swing-button" type="button" disabled><span aria-hidden="true">↗</span> SWING</button>
+            <div class="timing-hint"><kbd>SPACE</kbd><span>or tap to swing</span></div>
+          </div>
+
+          <div class="game-footer">
+            <span><i class="footer-dot"></i> <span id="status-text">WAITING FOR FIRST PITCH</span></span>
+            <span id="difficulty-label">PRO · READY</span>
+          </div>
+        </section>
+      </section>
+
+      <section class="below">
+        <div class="section-heading">
+          <p class="eyebrow">THE SCOUTING REPORT</p>
+          <span>EVERY SWING COUNTS.</span>
         </div>
-
-        <div class="game-controls">
-          <div class="control-hint desktop-hint"><kbd>SPACE</kbd><span>or click to swing</span></div>
-          <button class="swing-button" id="swing-button" disabled><span class="swing-icon">↗</span> SWING</button>
-          <div class="control-hint aim-hint"><span class="live-dot"></span><span id="status-text">WAITING FOR FIRST PITCH</span></div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⌁</div>
+            <p class="feature-index">01 / READ THE PITCH</p>
+            <h3>Nothing straight<br>about the big leagues.</h3>
+            <p>Fastballs, curves, sliders, changeups, and sinkers. Watch the movement and stay patient.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">◎</div>
+            <p class="feature-index">02 / FIND YOUR SWING</p>
+            <h3>Timing is<br>the whole game.</h3>
+            <p>Perfect contact builds your streak. Adjust your aim and meet the ball right on the barrel.</p>
+          </article>
+          <article class="feature-card records-card">
+            <div class="feature-icon" aria-hidden="true">↗</div>
+            <p class="feature-index">03 / YOUR CAREER TOTALS</p>
+            <div class="record-line"><span>PERSONAL BEST</span><strong id="record-best">000000</strong></div>
+            <div class="record-line"><span>LONGEST SHOT</span><strong id="longest-hit">— <small>FT</small></strong></div>
+            <div class="record-line"><span>PERFECT SWINGS</span><strong id="perfect-count">0</strong></div>
+            <button class="reset-button" id="reset-records" type="button">RESET LOCAL RECORDS ↺</button>
+          </article>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="below-grid">
-      <article class="info-panel">
-        <span class="panel-number">01 / THE MISSION</span>
-        <h3>Own the plate.</h3>
-        <p>Read the pitch, find your timing, and turn a good swing into a legendary moonshot. Every pitch is different.</p>
-      </article>
-      <article class="info-panel">
-        <span class="panel-number">02 / THE CONTROLS</span>
-        <h3>Timing is everything.</h3>
-        <p>Tap <strong>SWING</strong> on iPad or mobile. On desktop, press <strong>SPACE</strong> or click the game. Don't swing too early—or too late.</p>
-      </article>
-      <article class="info-panel stat-panel">
-        <span class="panel-number">03 / THE RECORD</span>
-        <div class="record-row"><span>LONGEST HIT</span><strong id="longest-hit">— <small>FT</small></strong></div>
-        <div class="record-row"><span>PERFECT SWINGS</span><strong id="perfect-count">0</strong></div>
-        <button class="text-button" id="reset-records">RESET LOCAL RECORDS ↺</button>
-      </article>
-    </section>
+      <section class="how-to">
+        <div>
+          <p class="eyebrow">NEW TO THE SHOW?</p>
+          <h2>THE QUICK<br><em>PLAYBOOK.</em></h2>
+        </div>
+        <div class="playbook-steps">
+          <div><b>01</b><p><strong>WATCH THE RELEASE</strong><span>Follow the ball from the mound to the plate.</span></p></div>
+          <div><b>02</b><p><strong>SET YOUR AIM</strong><span>Use A / D or the arrow controls to adjust your swing.</span></p></div>
+          <div><b>03</b><p><strong>LET IT RIP</strong><span>Press Space or tap SWING as the ball reaches the plate.</span></p></div>
+        </div>
+      </section>
+    </main>
 
-    <footer class="footer">
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="./"><span class="brand-symbol" aria-hidden="true">✳</span><span class="brand-word">MOONSHOT <span>DERBY</span></span></a>
       <span>BUILT FOR THE LOVE OF THE GAME.</span>
-      <span>MOONSHOT DERBY <b>·</b> MIT LICENSE</span>
+      <span>FREE & OPEN SOURCE <b>·</b> MIT LICENSE</span>
     </footer>
-  </main>
+  </div>
+  <script src="engine.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
