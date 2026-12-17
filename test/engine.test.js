@@ -37,7 +37,7 @@ test("pitch break bends laterally and sinks vertically", () => {
 });
 
 test("rookie timing is more forgiving than legend timing", () => {
-  const swing = { elapsed: 0.79, duration: 1, x: 500, sweetSpotX: 500 };
+  const swing = { elapsed: 0.775, duration: 1, x: 500, sweetSpotX: 500 };
   const rookie = Engine.evaluateSwing({ ...swing, tolerance: 1.42 });
   const legend = Engine.evaluateSwing({ ...swing, tolerance: 0.76 });
   assert.equal(rookie.quality, "weak");
